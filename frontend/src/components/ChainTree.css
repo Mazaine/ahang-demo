@@ -1,0 +1,49 @@
+.chain-tree ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+.chain-tree ul::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 12px;
+  left: 7px;
+  width: 1px;
+  background: #d7cbbd;
+}
+
+.chain-tree li {
+  position: relative;
+  padding: 0 0 14px 18px;
+}
+
+.chain-tree li::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 7px;
+  width: 14px;
+  height: 1px;
+  background: #d7cbbd;
+}
+
+.chain-tree > ul {
+  padding-left: 0;
+}
+
+.chain-tree > ul::before,
+.chain-tree > ul > li::before {
+  display: none;
+}
+
+.chain-tree__node {
+  display: inline-flex;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff8ee;
+  border: 1px solid #ecdcc7;
+  font-weight: 700;
+}

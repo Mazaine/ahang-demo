@@ -1,0 +1,27 @@
+.button {
+  width: 100%;
+  border: none;
+  border-radius: 18px;
+  padding: 16px 18px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.button--primary {
+  background: #e6bba9;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(217, 108, 63, 0.24);
+}
+
+.button--secondary {
+  background: #fff;
+  color: #12263a;
+  border: 1px solid #d8d1c7;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}

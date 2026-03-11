@@ -1,0 +1,40 @@
+.contact-list {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.contact-list__item p {
+  margin: 4px 0 0;
+  color: #52606d;
+  text-transform: capitalize;
+}
+
+.contact-list__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.contact-list__actions button {
+  border: 1px solid #d8d1c7;
+  background: #fffdfa;
+  border-radius: 999px;
+  padding: 8px 12px;
+  color: #243b53;
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-list__actions button.is-selected {
+  background: #12263a;
+  border-color: #12263a;
+  color: #fff;
+}

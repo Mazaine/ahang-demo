@@ -1,0 +1,24 @@
+.progress-bar {
+  display: grid;
+  gap: 8px;
+}
+
+.progress-bar__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+
+.progress-bar__track {
+  height: 12px;
+  background: #ebe7de;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d96c3f 0%, #f0b15b 100%);
+  border-radius: 999px;
+}
