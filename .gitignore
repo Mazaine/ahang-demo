@@ -4,6 +4,8 @@ backend/__pycache__/
 backend/app/__pycache__/
 *.pyc
 .env
+!frontend/.env
+!frontend/.env.production
 .DS_Store
 Thumbs.db
 .idea/

@@ -1,7 +1,7 @@
+import { useState } from "react";
 import Button from "./Button";
 import Card from "./Card";
 import "./ContactForm.css";
-import { useState } from "react";
 
 const initialFormState = {
   firstName: "",

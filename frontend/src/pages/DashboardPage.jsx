@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Card from "../components/Card";
 import ProgressBar from "../components/ProgressBar";
 import StatsCard from "../components/StatsCard";
-import { getDashboard } from "../services/api";
+import { ensureUserId, getDashboard } from "../services/dataProvider";
 import "./Page.css";
 
 export default function DashboardPage() {
@@ -10,13 +10,14 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const userId = localStorage.getItem("userId");
-    if (!userId) {
-      setError("Előbb indíts egy vendég sessiont a Start oldalon.");
-      return;
-    }
+    ensureUserId()
+      .then((userId) => {
+        if (!userId) {
+          throw new Error("Előbb indíts egy vendég sessiont a Start oldalon.");
+        }
 
-    getDashboard(userId)
+        return getDashboard(userId);
+      })
       .then(setDashboard)
       .catch((requestError) => setError(requestError.message));
   }, []);

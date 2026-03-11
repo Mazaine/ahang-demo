@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Badge from "../components/Badge";
 import Button from "../components/Button";
 import Card from "../components/Card";
-import { createGuestSession, getSessionMe } from "../services/api";
+import { createGuestSession, ensureUserId, getSessionMe, isDemoMode } from "../services/dataProvider";
 import "./Page.css";
 
 export default function StartPage() {
@@ -14,13 +14,20 @@ export default function StartPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const storedUserId = localStorage.getItem("userId");
-    if (!storedUserId) {
-      return;
-    }
-
-    getSessionMe(storedUserId)
-      .then(setCurrentUser)
+    ensureUserId()
+      .then((userId) => {
+        if (!userId) {
+          return null;
+        }
+        return getSessionMe(userId);
+      })
+      .then((user) => {
+        if (!user) {
+          return;
+        }
+        setCurrentUser(user);
+        setNickname(user.nickname);
+      })
       .catch(() => {
         localStorage.removeItem("userId");
       });
@@ -33,7 +40,7 @@ export default function StartPage() {
 
     try {
       const user = await createGuestSession({ nickname: nickname.trim() || "Vendég" });
-      localStorage.setItem("userId", user.id);
+      localStorage.setItem("userId", String(user.id));
       setCurrentUser(user);
       navigate("/plan");
     } catch (requestError) {
@@ -46,7 +53,7 @@ export default function StartPage() {
   return (
     <div className="page">
       <section className="page__hero">
-        <Badge tone="success">Aktív vállalás</Badge>
+        <Badge tone="success">{isDemoMode ? "Demó mód" : "Aktív vállalás"}</Badge>
         <h2>Elmegyek szavazni</h2>
         <p>Az első lépés egy személyes vállalás. Ettől indul a mozgósítás.</p>
         <form className="contact-form" onSubmit={handleSubmit}>
@@ -63,7 +70,9 @@ export default function StartPage() {
           </Button>
         </form>
         {currentUser ? (
-          <p>Aktív session: <strong>{currentUser.nickname}</strong></p>
+          <p>
+            Aktív profil: <strong>{currentUser.nickname}</strong>
+          </p>
         ) : null}
         {error ? <p>{error}</p> : null}
       </section>

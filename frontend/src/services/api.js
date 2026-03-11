@@ -1,3 +1,5 @@
+import { demoMessageTemplates } from "../data/demoData";
+
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 async function request(path, options = {}) {
@@ -76,4 +78,8 @@ export function generateMessage(payload) {
 
 export function getDashboard(userId) {
   return request(`/dashboard/me?user_id=${userId}`);
+}
+
+export function getMessageTemplates() {
+  return Promise.resolve(demoMessageTemplates);
 }

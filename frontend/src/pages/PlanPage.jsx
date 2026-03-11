@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import Card from "../components/Card";
-import { createPlan, getPlanMe } from "../services/api";
+import { createPlan, ensureUserId, getPlanMe } from "../services/dataProvider";
 import "./Page.css";
 
 export default function PlanPage() {
@@ -12,14 +12,15 @@ export default function PlanPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const userId = localStorage.getItem("userId");
-    if (!userId) {
-      return;
-    }
-
-    getPlanMe(userId)
+    ensureUserId()
+      .then((userId) => {
+        if (!userId) {
+          return null;
+        }
+        return getPlanMe(userId);
+      })
       .then((plan) => {
-        if (plan.planned_vote_time) {
+        if (plan?.planned_vote_time) {
           setPlannedVoteTime(plan.planned_vote_time);
         }
       })
@@ -28,7 +29,7 @@ export default function PlanPage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const userId = localStorage.getItem("userId");
+    const userId = await ensureUserId();
 
     if (!userId) {
       setError("Előbb indíts egy vendég sessiont a Start oldalon.");

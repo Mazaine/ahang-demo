@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ContactForm from "../components/ContactForm";
 import ContactList from "../components/ContactList";
-import { createContact, getContacts, updateContact } from "../services/api";
+import { createContact, ensureUserId, getContacts, updateContact } from "../services/dataProvider";
 import "./Page.css";
 
 export default function ContactsPage() {
@@ -11,7 +11,7 @@ export default function ContactsPage() {
   const [updatingId, setUpdatingId] = useState(null);
 
   async function loadContacts() {
-    const userId = localStorage.getItem("userId");
+    const userId = await ensureUserId();
     if (!userId) {
       setError("Előbb indíts egy vendég sessiont a Start oldalon.");
       return;
@@ -30,7 +30,7 @@ export default function ContactsPage() {
   }, []);
 
   async function handleCreateContact(payload) {
-    const userId = localStorage.getItem("userId");
+    const userId = await ensureUserId();
     if (!userId) {
       setError("Előbb indíts egy vendég sessiont a Start oldalon.");
       return false;

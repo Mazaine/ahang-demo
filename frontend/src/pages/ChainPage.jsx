@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ChainTree from "../components/ChainTree";
-import { getContacts, getDashboard } from "../services/api";
+import { ensureUserId, getContacts, getDashboard } from "../services/dataProvider";
 import "./Page.css";
 
 export default function ChainPage() {
@@ -8,14 +8,20 @@ export default function ChainPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const userId = localStorage.getItem("userId");
-    if (!userId) {
-      setError("Előbb indíts egy vendég sessiont a Start oldalon.");
-      return;
-    }
+    ensureUserId()
+      .then((userId) => {
+        if (!userId) {
+          throw new Error("Előbb indíts egy vendég sessiont a Start oldalon.");
+        }
 
-    Promise.all([getContacts(userId), getDashboard(userId)])
+        return Promise.all([getContacts(userId), getDashboard(userId)]);
+      })
       .then(([contacts, dashboard]) => {
+        const spreadPerContact = Math.max(
+          1,
+          Math.floor(dashboard.estimated_chain_size / Math.max(1, contacts.length))
+        );
+
         setTree([
           {
             id: "root",
@@ -26,7 +32,7 @@ export default function ChainPage() {
               children: [
                 {
                   id: `contact-${contact.id}-chain`,
-                  label: `${Math.max(1, Math.floor(dashboard.estimated_chain_size / Math.max(1, contacts.length)))} további fő`
+                  label: `${spreadPerContact} további fő`
                 }
               ]
             }))
